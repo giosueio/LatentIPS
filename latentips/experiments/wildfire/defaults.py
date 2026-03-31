@@ -1,0 +1,68 @@
+WILDFIRE_METHOD_DEFAULTS = {
+    "twistnet_kl": {
+        "model_type": "twistnet",
+        "loss_type": "rev_kl",
+        "twisted": True,
+        "smc": True,
+        "checkpoint_prefix": "wf_twist",
+    },
+    "twistnet_dre": {
+        "model_type": "twistnet",
+        "loss_type": "dre",
+        "twisted": True,
+        "smc": True,
+        "checkpoint_prefix": "wf_dre_twist",
+    },
+    "nasx": {
+        "model_type": "score_net",
+        "loss_type": "combo",
+        "twisted": True,
+        "smc": True,
+        "checkpoint_prefix": "wf_nasx",
+    },
+    "nasmc": {
+        "model_type": "score_net",
+        "loss_type": "combo",
+        "twisted": False,
+        "smc": True,
+        "checkpoint_prefix": "wf_nasmc",
+    },
+}
+
+WILDFIRE_DEFAULTS = {
+    "seed": 10,
+    "img_size": 64,
+    "max_days": 7,
+    "S": 3,
+    "d": 512,
+    "t_max": 6,
+    "train_dir": "data/wildfire/train",
+    "test_dir": "data/wildfire/test",
+    "pretrain": {
+        "batch_size": 16,
+        "steps": 150,
+        "dt_values": [0.02, 0.05, 0.1],
+        "M": 1,
+        "n_steps_per_trajectory": 25,
+        "lr_psi": 5e-4,
+    },
+    "wake_sleep": {
+        "batch_size": 8,
+        "global_steps": 15,
+        "theta_steps": 40,
+        "phi_steps": 40,
+        "dt_values": [0.05, 0.1],
+        "M": 5,
+        "theta_lr": 5e-4,
+        "psi_lr": 5e-4,
+        "theta_n_steps_per_trajectory": 5,
+        "phi_n_steps_per_trajectory": 5,
+    },
+    "evaluation": {
+        "dt": 0.02,
+        "M_particles": 16,
+        "alpha_grid": [0.05, 0.1, 0.25, 0.5, 1.0],
+        "train_batch_size": 4,
+        "test_batch_size": 4,
+    },
+}

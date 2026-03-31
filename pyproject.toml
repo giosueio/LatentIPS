@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "latentips"
+version = "0.1.0"
+description = "Latent Interacting Particle Systems"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "einops",
+  "matplotlib",
+  "networkx",
+  "numpy",
+  "pandas",
+  "torch>=2.11.0",
+  "tqdm",
+]
+
+[dependency-groups]
+dev = [
+  "jupyter",
+  "pytest",
+]
+
+[tool.uv]
+default-groups = []
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["latentips"]

@@ -1,0 +1,9 @@
+einops
+matplotlib
+networkx
+numpy
+pandas
+torch
+tqdm
+jupyter
+pytest
